@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.ztp-hooks/ztp-guard.sh\" pre-tool-use",
+            "timeout": 70
+          }
+        ]
+      }
+    ]
+  }
+}
