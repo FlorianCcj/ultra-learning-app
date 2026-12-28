@@ -1,0 +1,13 @@
+/docs/verif/
+/.ztp/evidence/
+
+# Local only: secrets, worktrees, machine-specific files
+.env
+.env.*
+!.env.example
+*.pwd
+*secrets*.env
+.worktrees/
+.claude/settings.local.json
+.ztp-hooks/.previous-hooks-path
+.DS_Store
