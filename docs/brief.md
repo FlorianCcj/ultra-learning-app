@@ -92,7 +92,7 @@ Quand un forfait est épuisé, l'IA s'arrête : le niveau au-dessus ne paie jama
 
 Une clé d'API peut avoir un plafond mensuel : une fois atteint, l'IA s'arrête aussi.
 
-Aucun niveau n'est obligatoire : un professeur peut remplacer la clé de l'établissement par la sienne pour sa classe.
+Aucun niveau n'est obligatoire : un professeur peut remplacer la clé de l'établissement par la sienne pour sa classe, ou lui demander une clé propre à la classe. L'établissement peut imposer sa clé à une classe qui lui est rattachée.
 
 ### Plus tard : un professeur particulier
 
