@@ -33,8 +33,8 @@ On peut apprendre de multiples manières, et cette application aide tout type de
 Ce n'est pas encore vérifié. Le signal :
 
 - 5 personnes, dont mes amis juristes, apprennent chacune un texte avec l'application, à leur façon : cours, flashcards ou quiz.
-- Elles passent le même test avant, puis un mois après.
-- C'est réussi si au moins 4 sur 5 progressent, avec au moins deux façons d'apprendre différentes parmi elles.
+- Elles passent le même test avant, puis un mois après. Je ne compte pas parmi les 5.
+- C'est réussi si au moins 4 sur 5 progressent, avec au moins deux façons d'apprendre différentes parmi celles qui progressent.
 
 Un groupe aussi petit donne un indice, pas une preuve.
 
@@ -51,22 +51,23 @@ Un groupe aussi petit donne un indice, pas une preuve.
 
 ### Autour : des comptes et du partage
 
-- Des comptes, avec des données séparées pour chacun. On se connecte avec son e-mail et un mot de passe ; le compte Google est une alternative.
+- Des comptes, avec des données séparées pour chacun. L'inscription est ouverte à tous. On se connecte avec son e-mail et un mot de passe ; le compte Google est une alternative.
 - À la création d'un compte, l'adresse e-mail est vérifiée par un message envoyé à cette adresse.
 - Tout le monde peut partager un deck ou un cours, y compris entre élèves, sans professeur. Celui qui partage choisit : lecture seule, ou modification.
-- Un professeur crée une classe et y met un cours à disposition. Il invite ses élèves : chacun reçoit une notification, voit quelles données seront communiquées, puis accepte ou refuse. Il choisit si ses élèves peuvent y ajouter leurs propres cours et PDF, ou non.
+- Un professeur crée une classe et y met un cours à disposition. Il invite ses élèves par e-mail, ou avec un code ou un lien dont il peut limiter le nombre d'utilisations et la durée. Chacun voit quelles données seront communiquées, puis accepte ou refuse. Il choisit si ses élèves peuvent y ajouter leurs propres cours et PDF, ou non.
 - Les élèves font des retours sur le cours, et le professeur l'améliore.
 - Le professeur voit la progression de chacun de ses élèves.
 - L'établissement voit les résultats par classe. Pour le détail d'un élève, il demande l'autorisation au professeur, selon le besoin : par exemple pour faire les bulletins de notes. L'élève est prévenu à chaque accès.
 - L'établissement peut récupérer les notes d'examens par API, pour automatiser ses bulletins. Le professeur donne son accord une fois, pour une classe et une période ; les élèves sont prévenus à l'ouverture de l'accès.
 - Des notifications, dans l'application et par e-mail : rappels de révision, invitations, demandes d'accès, accès à ses données personnelles, forfait bientôt épuisé.
 - Tout utilisateur peut signaler un problème de l'application, avec jusqu'à 3 images. L'administrateur le traite, et peut voir l'application comme la personne la voit si c'est nécessaire pour débugger.
+- L'administrateur choisit des bêta-testeurs, qui essaient une fonctionnalité avant les autres.
 
 ### Ensuite : un document devient un cours
 
 Le document est un PDF, un Word ou un Markdown. Ce qui suit vaut pour les trois.
 
-- Tout le monde peut déposer un PDF : chez soi, ou dans une classe si le professeur l'autorise. L'IA fait une recherche approfondie, puis génère un cours, des exercices et des examens.
+- Tout le monde peut déposer un PDF : chez soi, ou dans une classe si le professeur l'autorise. L'IA fait une recherche approfondie, puis génère un cours, des flashcards, des quiz et des examens.
 - Le PDF reste la base. L'IA cherche aussi sur Internet pour reformuler, vulgariser et compléter.
 - Le but : que l'élève comprenne mieux qu'avec le PDF seul.
 
@@ -75,7 +76,7 @@ Le document est un PDF, un Word ou un Markdown. Ce qui suit vaut pour les trois.
 Deux moyens de paiement coexistent :
 
 - **Sa propre clé d'API** : on paie directement sa consommation.
-- **Un forfait** : on paie l'application, qui fournit la clé.
+- **Un forfait** : on paie l'application, qui fournit la clé. Une configuration l'active ou le désactive ; pour l'instant, il est ouvert aux bêta-testeurs seulement.
 
 Chacun existe à trois niveaux : la personne, la classe, l'établissement. Un forfait vaut pour le niveau de celui qui le demande : un élève pour lui-même, un professeur pour sa classe, un établissement pour tous ses professeurs et leurs élèves.
 
@@ -108,6 +109,7 @@ Aucun niveau n'est obligatoire : un professeur peut remplacer la clé de l'étab
 | Multi-tenant (au choix)           | Des établissements séparés, avec leurs professeurs, leurs classes et leur clé | Demandé                     |
 | Paiement (au choix)               | Des forfaits : par personne, par classe, par établissement                    | Demandé                     |
 | Fichiers (au choix)               | Dépôt et traitement d'un PDF, d'un Word ou d'un Markdown ; images jointes à un signalement                                             | Demandé                     |
+| API exposée (au choix) | Les notes d'examens récupérées par l'établissement, en lecture seule | Demandé |
 | Asynchrone (au choix)             | La génération d'un cours est longue : elle tourne en arrière-plan             | Proposé                     |
 | IA (au choix)                     | Un contenu généré, relu par une personne avant d'être publié                  | Demandé, relecture proposée |
 
@@ -136,8 +138,8 @@ Tranché pendant le PRD. La liste complète est dans [prd.md](prd.md), section �
 ## Contraintes connues
 
 - L'IA paraît « compliquée et coûteuse » : son coût doit rester maîtrisé. Pendant la phase de test : 50 € par mois au maximum, hébergement compris.
-- Pour cette phase, je crée une classe avec ma clé d'API et j'y invite mes amis. Ils peuvent aussi demander leur propre forfait.
+- Pour cette phase, je crée une classe avec ma clé d'API et j'y invite mes amis. Les forfaits sont ouverts aux bêta-testeurs que je choisis, avec un paiement fictif.
 
 ## Questions ouvertes
 
-- Ce que le RGPD impose pour l'accès de l'établissement aux données d'un élève, surtout mineur : non vérifié. À faire avant d'ouvrir l'application à un vrai établissement ou à un élève mineur.
+- Ce que le RGPD impose pour l'accès de l'établissement aux données d'un élève, surtout mineur : non vérifié. À faire avant d'ouvrir l'application à un vrai établissement. L'inscription étant ouverte à tous, le cas des mineurs est à évaluer.
