@@ -107,7 +107,9 @@ Forfaits : aucun. Une seule ligne hors grille, la fondation.
 | Fondation | — | 10 | 4 |
 | **Total** | 61 | **194** | **74** |
 
-Prix client : **67 000 €**, un forfait entre les deux totaux × 500 € par jour (37 000 € avec IA, 97 000 € sans IA) · Le milieu : le client paie 30 000 € de moins que sans IA, et il reste 30 000 € de marge si des stories dépassent. Prix théorique : le projet est personnel, et 500 € est le tarif de la formation.
+Prix client (théorique) : **67 000 €**, un forfait entre les deux totaux × 500 € par jour (37 000 € avec IA, 97 000 € sans IA) · Le milieu : le client paie 30 000 € de moins que sans IA, et il reste 30 000 € de marge si des stories dépassent. 500 € par jour est le tarif de la formation.
+
+**Ce prix est théorique** : c'est un projet personnel, il ne sera pas vendu.
 
 Recalcul à l'aveugle (jours-homme sans IA) : 194 · écart : 0 %
 
