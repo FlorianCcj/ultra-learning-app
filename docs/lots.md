@@ -27,11 +27,17 @@
 
 ### Pourquoi
 
-À ÉCRIRE PAR L'AUTEUR
+Pourquoi ce lot en particulier ? Parce qu'on peut l'utiliser tel quel, sans avoir besoin des fonctionnalités supplémentaires. Il répond aux besoins primaires : permettre d'apprendre, permettre de réviser. Il est utile pour les premiers testeurs.
+
+Il couvre quasiment toutes les fonctionnalités minimum pour pouvoir travailler. Il permet de ne pas avoir de gros coûts, donc pas de dépenses d'IA au tout début.
+
+C'est le socle qui va permettre ensuite de faire évoluer l'application. C'est le MVP : les premières fonctionnalités nécessaires.
 
 ### Sortie
 
-À ÉCRIRE PAR L'AUTEUR
+Une fois en production, l'administrateur, c'est-à-dire moi, crée une leçon. Vu mes testeurs, ce sera une leçon sur le droit, a priori sur l'AI Act.
+
+Mes testeurs s'inscrivent et me préviennent qu'ils sont inscrits. Je leur partage le cours. Ensuite, à eux de travailler mon cours.
 
 ### Contrôles avant de le dire fini
 
