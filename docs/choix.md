@@ -42,6 +42,14 @@ Raison :
 
 Option écartée : TypeScript
 
+### Contrat de l'API
+
+Choix : OpenAPI. Un fichier décrit chaque route, et les types du front en sont générés.
+
+Raison : l'API est en Go et le front en TypeScript, ils ne partagent donc pas leurs types. Avec ce contrat, un écart entre les deux se voit à la compilation.
+
+Option écartée : pas de contrat écrit, avec des types recopiés à la main dans le front.
+
 ### Structure du code
 
 Choix : un mix feature et couches, pour le front et l'API. Un dossier par feature, avec les mêmes couches dans chacun.
@@ -102,3 +110,26 @@ Règles :
 - Une migration qui supprime des données est signalée et relue avant d'être appliquée.
 
 Options écartées : des scripts maison ; Atlas.
+
+## E-mails
+
+Choix : Resend, par SMTP.
+
+Raison : je suis l'exemple du formateur.
+
+- **E-mails transactionnels** : confirmation de compte, mot de passe oublié, invitations, notifications.
+- **E-mails marketing** : non.
+- **Domaine d'envoi** : pas encore de nom de domaine, à acheter avant le premier envoi à une autre personne que moi. Ce sera `mail.<domaine>`, avec SPF, DKIM et DMARC à configurer, et la région d'envoi `eu-west-1` (Irlande). En attendant, l'adresse de test de Resend n'écrit qu'à l'adresse de mon propre compte.
+- **En local et en test** : Mailpit, un faux serveur SMTP, capture tout. Aucun envoi réel.
+- **Code** : un seul module e-mail dans l'API. La clé est dans `.env`, jamais dans le dépôt.
+- **Adresses invalides** : les rebonds sont suivis.
+
+Services comparés le 1er janvier 2027 :
+
+| Service | Gratuit | Données | Avis |
+|---|---|---|---|
+| **Resend** (retenu) | 100 par jour, 3 000 par mois | Stockées aux États-Unis, même avec une région d'envoi en Europe | L'exemple de la formation ; ses modèles React Email ne servent pas dans une API en Go |
+| Scaleway Transactional Email | 300 par mois | Infrastructure dans l'UE | Le plus simple pour les données d'élèves |
+| Brevo | 300 par jour | Non trouvé | Fait aussi le marketing, inutile ici |
+
+À revoir avant d'ouvrir à un vrai établissement : des adresses d'élèves seront stockées aux États-Unis, et le RGPD n'est pas encore vérifié ([prd.md](prd.md)). Comme l'envoi passe par SMTP, changer de service touche surtout la configuration et le DNS.
