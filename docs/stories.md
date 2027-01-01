@@ -3,7 +3,7 @@
 > One story = one shippable slice, written to be executed by an agent.
 > Id format: `s<number>-<short-slug>` — reused in every pipeline file and in the branch name.
 
-Source : [prd.md](prd.md), version 1.8.
+Source : [prd.md](prd.md), version 1.10.
 
 ## Notes communes à toutes les stories
 
@@ -12,6 +12,11 @@ Source : [prd.md](prd.md), version 1.8.
 - **Écrans** : utilisables sur ordinateur et téléphone, en français.
 - **Réglages** : durées, limites, seuils et prix en configuration, avec une valeur par défaut.
 - **« Proposition »** dans une note : le PRD ne tranche pas. À confirmer à la validation du plan.
+- **Livraisons groupées** : ces stories partent en production ensemble.
+  - s15 et s16 : sinon, une adresse sans compte ne reçoit rien.
+  - s34 et s35 : une clé affectée à une classe a tout de suite son plafond.
+  - s45, s46 et s47 : aucun forfait sans suivi ni plafond global.
+  - s56 et s57 : une clé d'établissement a tout de suite son plafond.
 - **Référence** : `learning-app` montre un parcours, jamais du code à reprendre.
 
 ## Couverture du PRD
@@ -26,21 +31,21 @@ Source : [prd.md](prd.md), version 1.8.
 | 6 | Quiz | s09, s10 |
 | 7 | Examens | s11, s12 |
 | 8 | Partage | s15, s16, s17 |
-| 9 | Classes | s18, s19, s20, s21, s24, s34, s36, s51, s60 |
+| 9 | Classes | s18, s19, s20, s21, s24, s34, s36, s51, s60, s62 |
 | 10 | Retours sur un cours | s23 |
 | 11 | Progression des élèves | s22 |
 | 12 | Établissement | s49, s50, s51 |
 | 13 | Accès de l'établissement | s52, s53 |
-| 14 | Document → cours | s26, s27, s29, s30, s31, s32 |
+| 14 | Document → cours | s26, s27, s29, s30, s31, s32, s62 |
 | 15 | Relecture avant publication | s28, s30, s31, s36 |
-| 16 | Clés d'API | s25, s34, s56, s58 |
+| 16 | Clés d'API | s25, s34, s56, s58, s63 |
 | 17 | Consommation et forfaits | s33, s35, s45, s46, s47, s48, s57, s59 |
 | 18 | Discussion avec l'IA | s37, s38, s39, s40 |
 | 19 | Signalements | s41, s42 |
-| 20 | Notifications | s13, s14, s15, s18, s27, s33, s35, s43, s46, s48, s50, s51, s53, s54, s57, s58, s59, s60 |
+| 20 | Notifications | s13, s14, s15, s18, s27, s33, s35, s43, s46, s48, s50, s51, s53, s54, s57, s58, s59, s60, s63, s64 |
 | 21 | Accès de l'administrateur | s43 |
 | 22 | Notes par API | s54, s55 |
-| 23 | Suppression du compte | s61 |
+| 23 | Suppression du compte | s61, s64 |
 | 24 | Bêta-testeurs | s44 |
 
 ## Story s01-sign-up — Créer un compte et vérifier son e-mail
@@ -140,12 +145,13 @@ Source: docs/prd.md (fonctionnalité 3)
 2
 
 ### Acceptance criteria
-- [ ] AC1 — Créer un deck avec un titre l'ajoute à la liste de mes decks.
+- [ ] AC1 — Créer un deck avec un titre l'ajoute à la liste de mes decks ; le renommer affiche son nouveau titre.
 - [ ] AC2 — Ajouter une flashcard avec un recto et un verso l'affiche dans le deck.
 - [ ] AC3 — Un recto ou un verso vide affiche une erreur et n'enregistre rien.
 - [ ] AC4 — Modifier une flashcard affiche son nouveau contenu.
 - [ ] AC5 — Supprimer un deck demande une confirmation, puis le retire avec ses flashcards.
 - [ ] AC6 — Ouvrir l'adresse d'un deck d'un autre compte est refusé.
+- [ ] AC7 — Supprimer une flashcard la retire du deck, et les autres restent.
 
 ### Dependencies
 s02-sign-in
@@ -184,7 +190,7 @@ Source: docs/prd.md (fonctionnalité 5)
 2
 
 ### Acceptance criteria
-- [ ] AC1 — Créer un cours avec un titre l'ajoute à la liste de mes cours.
+- [ ] AC1 — Créer un cours avec un titre l'ajoute à la liste de mes cours ; le renommer affiche son nouveau titre.
 - [ ] AC2 — Ajouter une leçon avec un titre et un contenu l'affiche dans le cours.
 - [ ] AC3 — Changer l'ordre des leçons conserve le nouvel ordre après rechargement.
 - [ ] AC4 — Marquer une leçon comme lue l'affiche comme lue pour cette personne.
@@ -235,6 +241,7 @@ Source: docs/prd.md (fonctionnalité 6)
 - [ ] AC4 — Une question enregistrée avec une explication la conserve ; sans explication, elle est acceptée aussi.
 - [ ] AC5 — Supprimer une question la retire du quiz.
 - [ ] AC6 — Modifier une question affiche son nouveau contenu et sa nouvelle bonne réponse.
+- [ ] AC7 — Supprimer un quiz demande une confirmation, puis le retire du cours avec ses questions.
 
 ### Dependencies
 s07-write-course
@@ -276,6 +283,7 @@ Source: docs/prd.md (fonctionnalité 7)
 - [ ] AC3 — Ouvrir un examen le rend visible des apprenants ; un examen sans question ne peut pas être ouvert.
 - [ ] AC4 — Supprimer une question la retire de l'examen.
 - [ ] AC5 — Modifier une question ou ses points enregistre le changement.
+- [ ] AC6 — Supprimer un examen demande une confirmation, puis le retire du cours avec ses questions.
 
 ### Dependencies
 s09-write-quiz
@@ -298,6 +306,7 @@ Source: docs/prd.md (fonctionnalité 7)
 - [ ] AC4 — Quitter puis revenir reprend l'examen avec les réponses déjà données.
 - [ ] AC5 — Repasser l'examen ajoute un passage ; tous les passages restent visibles avec leur date et leur note.
 - [ ] AC6 — Modifier un examen déjà passé ne change pas les notes existantes.
+- [ ] AC7 — Supprimer un examen garde la note et la date des passages déjà faits.
 
 ### Dependencies
 s11-write-exam
@@ -305,6 +314,7 @@ s11-write-exam
 ### Agentic notes
 - Servira au test avant et après de l'hypothèse. Fixer la règle d'arrondi de la note.
 - Arrondi de la note : au dixième (proposition).
+- Garder les notes d'un examen supprimé est une proposition, sur le modèle de s61-delete-account (AC8).
 
 ## Story s13-review-reminder — Recevoir un rappel de révision
 Source: docs/prd.md (fonctionnalité 20)
@@ -341,6 +351,7 @@ Source: docs/prd.md (fonctionnalité 20)
 - [ ] AC2 — Choisir l'application ou l'e-mail pour un type respecte ce canal.
 - [ ] AC3 — Un type déclaré « ne peut pas être coupé » est affiché comme tel, et une tentative de le couper est refusée.
 - [ ] AC4 — Un nouveau compte reçoit les réglages par défaut.
+- [ ] AC5 — Pour un type « canal au choix », couper le dernier canal actif est refusé.
 
 ### Dependencies
 s13-review-reminder
@@ -392,6 +403,7 @@ s15-share-read
 
 ### Agentic notes
 - Le droit choisi (lecture) est conservé jusqu'à l'inscription. Éviter l'envoi en masse : limiter le nombre d'invitations par jour, par configuration.
+- Inviter une adresse sans compte à un partage est une proposition : le PRD ne le prévoit que pour les classes.
 
 ## Story s17-share-edit — Partager en modification
 Source: docs/prd.md (fonctionnalité 8)
@@ -424,7 +436,7 @@ Source: docs/prd.md (fonctionnalités 9, 20)
 
 ### Acceptance criteria
 - [ ] AC1 — Créer une classe fait de son créateur le professeur de cette classe.
-- [ ] AC2 — Inviter une adresse envoie un e-mail, et une notification si un compte existe.
+- [ ] AC2 — Inviter une adresse envoie un e-mail, et, si un compte existe, une notification qui ne peut pas être coupée.
 - [ ] AC3 — Avant de répondre, l'élève voit qui verra quelles données, selon le tableau du PRD.
 - [ ] AC4 — Accepter ajoute l'élève à la classe ; refuser ne l'ajoute pas.
 - [ ] AC5 — Tant que l'élève n'a pas accepté, le professeur ne voit de lui que l'adresse invitée.
@@ -438,8 +450,7 @@ s14-notification-settings
 
 ### Agentic notes
 - Risque : consentement et rôles ; l'accord est enregistré avec sa date et le texte affiché.
-- Cette notification ne peut pas être coupée.
-- Le nom est demandé une seule fois, puis réutilisé dans les classes suivantes (D-34). Neuf critères : surveiller la taille au plan.
+- Le nom est demandé une seule fois, puis réutilisé dans les classes suivantes (D-34). Neuf critères : si le plan déborde, séparer la gestion du nom (AC8, AC9).
 
 ## Story s19-class-code — Rejoindre une classe par code ou lien
 Source: docs/prd.md (fonctionnalité 9)
@@ -504,6 +515,7 @@ s20-class-course
 
 ### Agentic notes
 - Risque : droits croisés élève, professeur et classe. Le même réglage vaudra pour le dépôt de documents.
+- Un cours généré puis ajouté ici devra aussi attendre l'approbation du professeur, si elle est activée : voir s36-approve-generated (D-41).
 
 ## Story s22-student-progress — Suivre la progression de ses élèves
 Source: docs/prd.md (fonctionnalité 11)
@@ -555,7 +567,7 @@ Source: docs/prd.md (fonctionnalité 9)
 3
 
 ### Acceptance criteria
-- [ ] AC1 — Quitter demande une confirmation qui explique les effets.
+- [ ] AC1 — Quitter demande une confirmation qui annonce que le professeur garde les résultats d'avant le départ, que les cours ajoutés sont retirés et qu'il faudra une nouvelle invitation pour revenir.
 - [ ] AC2 — Après le départ, l'élève n'accède plus aux cours de la classe.
 - [ ] AC3 — Ce que l'élève fait après son départ n'est jamais visible du professeur.
 - [ ] AC4 — L'élève peut revenir seulement par une nouvelle invitation, avec un nouvel accord.
@@ -566,7 +578,7 @@ Source: docs/prd.md (fonctionnalité 9)
 s22-student-progress, s21-class-contributions
 
 ### Agentic notes
-- Les résultats antérieurs restent visibles du professeur, et la confirmation le dit (D-20).
+- Les résultats antérieurs restent visibles du professeur (D-20).
 - Le retrait des cours ajoutés (AC6) est une proposition.
 
 ## Story s25-personal-api-key — Déposer sa clé d'API
@@ -607,6 +619,7 @@ Source: docs/prd.md (fonctionnalité 14)
 - [ ] AC4 — Un échec affiche sa raison et ne laisse aucun brouillon incomplet.
 - [ ] AC5 — Un fichier trop gros, vide ou d'un autre format est refusé avant tout appel à l'IA.
 - [ ] AC6 — Sans moyen de payer l'IA, le dépôt est refusé avec une explication, et la page propose d'écrire son cours soi-même.
+- [ ] AC7 — Avant le dépôt, l'écran rappelle de ne déposer que ce qu'on a le droit d'utiliser.
 
 ### Dependencies
 s07-write-course, s25-personal-api-key
@@ -614,7 +627,6 @@ s07-write-course, s25-personal-api-key
 ### Agentic notes
 - Risque : service externe lent et payant, travail en arrière-plan ; aucune relance automatique illimitée.
 - Le contenu du document est une donnée, jamais une consigne pour l'IA. Taille maximale configurable.
-- L'écran rappelle de ne déposer que ce qu'on a le droit d'utiliser.
 - La notification et la relance arrivent avec s27-generation-alert.
 - Premier morceau de la fonctionnalité 14, notée 5 : le format le plus simple d'abord.
 - Sans IA, tout le reste fonctionne : écrire ses leçons, flashcards, quiz et examens, et recevoir des partages (D-33).
@@ -765,6 +777,31 @@ s14-notification-settings, s26-course-from-markdown
 - Seuil d'alerte configurable, 80 % par défaut (proposition). Le coût est une estimation, affichée comme telle.
 - Des demandes simultanées ne doivent pas dépasser le plafond : réserver le coût avant l'appel.
 
+## Story s62-class-document — Déposer un document dans une classe
+Source: docs/prd.md (fonctionnalités 9, 14)
+
+**As a** membre d'une classe **I want** déposer un document dans la classe **so that** toute la classe profite du cours qui en est tiré.
+
+### Complexity
+3
+
+### Acceptance criteria
+- [ ] AC1 — Un élève autorisé à ajouter du contenu dépose un document dans la classe en choisissant de payer lui-même : un brouillon de cours lié à cette classe est créé.
+- [ ] AC2 — Sans cette autorisation, le dépôt d'un élève est refusé avant tout appel à l'IA.
+- [ ] AC3 — Le brouillon n'est visible que de son auteur, ni du professeur, ni des autres élèves.
+- [ ] AC4 — Publier le brouillon le rend visible de toute la classe.
+- [ ] AC5 — Le professeur n'a pas besoin de cette autorisation ; tant que la classe n'a aucun moyen de payer, son dépôt est refusé avec une explication.
+- [ ] AC6 — Une personne qui n'est pas dans la classe ne peut rien y déposer.
+
+### Dependencies
+s21-class-contributions, s28-review-generated
+
+### Agentic notes
+- Le réglage d'autorisation est celui de s21-class-contributions, à réutiliser. Les contrôles du fichier et le rappel sur le droit d'auteur sont ceux de s26-course-from-markdown.
+- Le moyen de paiement de la classe arrive avec s34-class-api-key. D'ici là, seul un élève qui paie lui-même peut déposer.
+- L'approbation par le professeur arrive avec s36-approve-generated.
+- Un brouillon visible de son seul auteur, même du professeur : proposition.
+
 ## Story s34-class-api-key — Affecter une clé à sa classe
 Source: docs/prd.md (fonctionnalités 9, 16)
 
@@ -777,18 +814,19 @@ Source: docs/prd.md (fonctionnalités 9, 16)
 - [ ] AC1 — Affecter une clé à la classe la fait payer les documents déposés dans la classe.
 - [ ] AC2 — L'élève qui choisit de payer lui-même consomme son propre moyen, pas celui de la classe.
 - [ ] AC3 — Un élève ne voit jamais la clé, même en partie.
-- [ ] AC4 — Un document déposé hors de la classe ne consomme jamais la clé de la classe ; sans autorisation d'ajouter, le dépôt dans la classe est refusé.
+- [ ] AC4 — Un document déposé hors de la classe ne consomme jamais la clé de la classe.
 - [ ] AC5 — Une clé personnelle que le professeur n'a pas affectée à la classe n'y est jamais utilisée.
 - [ ] AC6 — Retirer la clé d'une classe sans établissement ferme l'IA avec une explication, sauf si l'élève paie.
+- [ ] AC7 — Supprimer une clé affectée à une classe demande une confirmation qui nomme la classe, puis y arrête l'IA avec une explication, jusqu'au choix d'un autre moyen.
 
 ### Dependencies
-s21-class-contributions, s28-review-generated, s33-key-usage-cap
+s62-class-document, s33-key-usage-cap
 
 ### Agentic notes
 - Risque : dépenser l'argent de la mauvaise personne ; la règle de paiement est isolée et testée cas par cas.
 - L'approbation par le professeur arrive avec s36-approve-generated.
 - C'est le montage prévu pour la phase de test.
-- L'établissement n'existe pas encore ici : sa clé par défaut arrive avec s56-school-api-key, et la clé imposée avec s58-school-class-key.
+- L'établissement n'existe pas encore ici : sa clé par défaut arrive avec s56-school-api-key, et la clé imposée avec s63-impose-class-key.
 - Le plafond de la classe arrive avec s35-class-key-cap : livrer les deux dans le même lot. D'ici là, le plafond général de la clé (s33-key-usage-cap) protège le budget.
 
 ## Story s35-class-key-cap — Suivre et plafonner la dépense d'une classe
@@ -821,18 +859,20 @@ Source: docs/prd.md (fonctionnalités 9, 15)
 3
 
 ### Acceptance criteria
-- [ ] AC1 — Approbation activée : un cours généré qu'un élève publie dans la classe est « en attente » et invisible des autres élèves.
+- [ ] AC1 — Approbation activée : un cours généré par un élève est, dès qu'il entre dans la classe, qu'il y ait été déposé ou qu'il ait été généré ailleurs puis ajouté, « en attente » et invisible des autres élèves.
 - [ ] AC2 — Approuver le rend visible de toute la classe.
 - [ ] AC3 — Refuser le laisse à son auteur seul, qui voit le refus.
 - [ ] AC4 — Approbation désactivée : le cours est visible de la classe dès que son auteur l'a relu et publié.
 - [ ] AC5 — Un élève ne peut pas changer ce réglage.
+- [ ] AC6 — Modifier un cours approuvé le remet « en attente » et le retire aux autres élèves jusqu'à une nouvelle approbation.
 
 ### Dependencies
-s34-class-api-key
+s62-class-document
 
 ### Agentic notes
 - Réglage propre à chaque classe (D-21). Activé par défaut (proposition).
 - La relecture par l'auteur (s28-review-generated) reste obligatoire dans les deux cas.
+- L'origine générée d'un cours est conservée après sa publication, pour que l'approbation ne soit pas contournée (D-41). L'ajout par s21-class-contributions passe par ce contrôle.
 
 ## Story s37-ai-chat — Discuter avec l'IA sur une leçon
 Source: docs/prd.md (fonctionnalité 18)
@@ -976,7 +1016,7 @@ Source: docs/prd.md (fonctionnalités 20, 21)
 - [ ] AC2 — Pendant l'accès, un bandeau indique quel compte est ouvert et permet d'en sortir.
 - [ ] AC3 — L'ouverture de l'accès envoie à la personne une notification qui ne peut pas être coupée.
 - [ ] AC4 — L'accès et chaque action faite sont enregistrés avec l'administrateur, la date et le motif.
-- [ ] AC5 — La clé d'API de la personne reste masquée.
+- [ ] AC5 — Les clés d'API de la personne restent masquées.
 - [ ] AC6 — Une personne qui n'est pas administrateur ne peut pas ouvrir cet accès.
 
 ### Dependencies
@@ -999,14 +1039,14 @@ Source: docs/prd.md (fonctionnalité 24)
 - [ ] AC2 — Passée à « ouverte aux bêta-testeurs », seules les personnes choisies pour cette fonctionnalité la voient et l'utilisent.
 - [ ] AC3 — Une personne non choisie reçoit un refus, même par l'adresse directe.
 - [ ] AC4 — Passée à « ouverte à tous », tout le monde la voit.
-- [ ] AC5 — Retirer un bêta-testeur lui ferme aussitôt la fonctionnalité, sauf un forfait déjà payé (s46-manage-plan).
+- [ ] AC5 — Retirer un bêta-testeur lui ferme aussitôt la fonctionnalité.
 
 ### Dependencies
 s37-ai-chat, s42-handle-reports
 
 ### Agentic notes
 - Risque : masquer un bouton ne suffit pas, le refus se vérifie côté serveur.
-- La discussion avec l'IA sert de premier cas réel et reste ouverte à tous par défaut. Les forfaits utiliseront ce mécanisme.
+- La discussion avec l'IA sert de premier cas réel et reste ouverte à tous par défaut. Les forfaits utiliseront ce mécanisme, avec une exception pour un forfait déjà payé, livrée par s46-manage-plan.
 
 ## Story s45-personal-plan — Prendre un forfait personnel
 Source: docs/prd.md (fonctionnalité 17)
@@ -1088,21 +1128,23 @@ Source: docs/prd.md (fonctionnalités 17, 20)
 4
 
 ### Acceptance criteria
-- [ ] AC1 — Un paiement fictif accepté active le forfait, et un document déposé dans la classe le consomme.
-- [ ] AC2 — Un document déposé hors de la classe ne le consomme pas.
+- [ ] AC1 — Un paiement fictif accepté active le forfait, et un document déposé dans la classe ou une discussion avec l'IA sur un cours de classe le consomme.
+- [ ] AC2 — Un document déposé ou une discussion hors de la classe ne le consomme pas.
 - [ ] AC3 — Forfait de classe épuisé, l'IA s'arrête dans la classe, sans passer à un autre moyen de paiement.
 - [ ] AC4 — Le professeur voit la consommation de la classe.
 - [ ] AC5 — Le professeur reçoit une seule alerte avant l'épuisement.
 - [ ] AC6 — Un paiement refusé n'active pas le forfait et affiche l'erreur.
 - [ ] AC7 — Un professeur qui n'est pas bêta-testeur des forfaits n'en voit aucun.
-- [ ] AC8 — Résilier garde le forfait de classe jusqu'à la fin du mois payé, puis l'arrête sans nouveau paiement.
+- [ ] AC8 — Résilier, ou être retiré des bêta-testeurs, garde le forfait de classe jusqu'à la fin du mois payé, puis l'arrête sans nouveau paiement.
+- [ ] AC9 — À la date prévue, un paiement accepté renouvelle le forfait ; un paiement refusé l'arrête et prévient le professeur.
 
 ### Dependencies
-s34-class-api-key, s46-manage-plan, s47-global-ai-cap
+s34-class-api-key, s38-class-ai-chat, s46-manage-plan, s47-global-ai-cap
 
 ### Agentic notes
-- Clé et forfait présents pour la classe : le professeur choisit lequel sert (proposition). Renouvellement et résiliation : comme s46-manage-plan.
+- Clé et forfait présents pour la classe : le professeur choisit lequel sert (proposition). Renouvellement et résiliation : comme s46-manage-plan (D-22, D-32).
 - Risque : règle de paiement à plusieurs niveaux ; étendre celle de s34-class-api-key, ne pas la dupliquer.
+- Neuf critères : si le plan déborde, séparer le renouvellement et la résiliation (AC8, AC9).
 
 ## Story s49-create-school — Créer un établissement et son responsable
 Source: docs/prd.md (fonctionnalité 12)
@@ -1118,6 +1160,7 @@ Source: docs/prd.md (fonctionnalité 12)
 - [ ] AC3 — Il ne peut ouvrir aucune donnée d'un autre établissement.
 - [ ] AC4 — Une personne qui n'est pas administrateur ne peut pas créer d'établissement.
 - [ ] AC5 — Remplacer le responsable donne l'accès au nouveau et le retire à l'ancien.
+- [ ] AC6 — Nommer un responsable, ou son remplaçant, avec une adresse sans compte affiche une erreur et ne change rien.
 
 ### Dependencies
 s42-handle-reports
@@ -1135,16 +1178,18 @@ Source: docs/prd.md (fonctionnalités 12, 20)
 4
 
 ### Acceptance criteria
-- [ ] AC1 — Proposer un rattachement envoie une notification au professeur.
+- [ ] AC1 — Proposer un rattachement envoie au professeur une notification qui ne peut pas être coupée.
 - [ ] AC2 — Accepter ajoute le professeur à l'établissement ; refuser ne l'ajoute pas.
 - [ ] AC3 — Accepter ne donne accès à aucune classe ni à aucun élève.
+- [ ] AC4 — Une adresse sans compte reçoit une invitation par e-mail, et la proposition attend la personne après la création et la vérification de son compte.
+- [ ] AC5 — L'écran du responsable affiche la même confirmation, que l'adresse ait un compte ou non.
 
 ### Dependencies
 s18-class-email-invite, s49-create-school
 
 ### Agentic notes
 - Risque : un rôle qui dépend de l'établissement. Rattacher une classe est une autre décision : voir s51-attach-class.
-- La proposition de rattachement ne peut pas être coupée.
+- L'invitation d'une adresse sans compte (AC4, AC5) est une proposition, sur le modèle de s16-share-invite.
 
 ## Story s51-attach-class — Rattacher une classe avec l'accord des élèves
 Source: docs/prd.md (fonctionnalités 9, 12, 20)
@@ -1155,10 +1200,10 @@ Source: docs/prd.md (fonctionnalités 9, 12, 20)
 4
 
 ### Acceptance criteria
-- [ ] AC1 — Rattacher une classe demande à chaque élève un nouvel accord, qui annonce que l'établissement verra son nom et son adresse e-mail.
+- [ ] AC1 — Rattacher une classe demande à chaque élève un nouvel accord, par une notification qui ne peut pas être coupée ; elle annonce, avant la réponse, tout ce que l'établissement pourra voir selon le tableau du PRD : son nom et son adresse e-mail, les résultats de la classe, le détail d'un élève avec l'accord du professeur, et les notes d'examens si le professeur ouvre l'accès par API.
 - [ ] AC2 — Le responsable voit le nom et l'adresse e-mail des élèves qui ont accepté, sans aucun résultat.
 - [ ] AC3 — Un élève qui refuse ou ne répond pas reste dans la classe, et l'établissement ne voit ni son nom ni son adresse.
-- [ ] AC4 — Un élève invité après le rattachement voit l'établissement dans l'invitation et donne deux réponses : il peut accepter la classe et refuser l'établissement.
+- [ ] AC4 — Un élève invité après le rattachement voit l'établissement et la même annonce dans l'invitation, et donne deux réponses : il peut accepter la classe et refuser l'établissement.
 - [ ] AC5 — Avant de rattacher, le professeur est averti que c'est définitif ; ensuite, aucune action ne permet de détacher la classe.
 - [ ] AC6 — Un élève qui quitte la classe disparaît de l'espace de l'établissement ; l'accès par API suit la règle de s54-grades-api.
 
@@ -1167,7 +1212,6 @@ s19-class-code, s50-attach-teacher, s24-leave-class
 
 ### Agentic notes
 - Risque : consentement rétroactif ; l'accord donné au professeur ne vaut pas pour l'établissement.
-- La demande d'accord ne peut pas être coupée.
 - Une classe rattachée ne se détache pas (D-31). Le partage s'arrête quand l'élève quitte la classe ou quand la classe ferme.
 - Refuser l'établissement a le même effet avant ou après l'entrée dans la classe (D-37).
 
@@ -1201,7 +1245,7 @@ Source: docs/prd.md (fonctionnalités 13, 20)
 4
 
 ### Acceptance criteria
-- [ ] AC1 — Choisir un élève de la liste et donner un motif envoie une demande au professeur ; sans réponse, l'accès reste fermé.
+- [ ] AC1 — Choisir un élève de la liste et donner un motif envoie au professeur une demande qui ne peut pas être coupée ; sans réponse, l'accès reste fermé.
 - [ ] AC2 — Le professeur accepte avec une date de fin, ou refuse ; le demandeur reçoit la réponse.
 - [ ] AC3 — Accès accepté, le responsable voit le détail de cet élève seulement, pour les cours de la classe.
 - [ ] AC4 — Chaque consultation est enregistrée et envoie à l'élève une notification qui ne peut pas être coupée.
@@ -1213,7 +1257,6 @@ s22-student-progress, s52-school-class-results
 
 ### Agentic notes
 - Risque : donnée personnelle, peut-être d'un mineur. L'accord porte sur un élève et une durée (proposition).
-- La demande reçue par le professeur ne peut pas être coupée non plus.
 
 ## Story s54-grades-api — Récupérer les notes d'une classe par API
 Source: docs/prd.md (fonctionnalités 20, 22)
@@ -1225,13 +1268,13 @@ Source: docs/prd.md (fonctionnalités 20, 22)
 
 ### Acceptance criteria
 - [ ] AC1 — Le responsable crée un accès technique, affiché une seule fois, et peut le révoquer.
-- [ ] AC2 — Sans l'accord du professeur pour la classe, ou après la date de fin de l'accès, l'API refuse la demande.
+- [ ] AC2 — Sans l'accord du professeur pour la classe, après la date de fin de l'accès, ou une fois l'accord retiré ou l'accès révoqué, l'API refuse la demande.
 - [ ] AC3 — Le professeur donne son accord pour une classe, avec la période des examens concernés et la date de fin de l'accès : l'API renvoie les notes des examens passés pendant cette période, et rien d'autre.
 - [ ] AC4 — Un élève sans accord pour l'établissement est absent de la réponse.
-- [ ] AC5 — Les élèves sont prévenus à l'ouverture de l'accès, pas à chaque récupération ; un élève qui accepte le rattachement ensuite l'apprend dans la demande d'accord.
-- [ ] AC6 — Accord retiré ou accès révoqué, l'API refuse la demande suivante.
+- [ ] AC5 — Les élèves sont prévenus à l'ouverture de l'accès, par une notification qui ne peut pas être coupée, et non à chaque récupération ; un élève qui accepte le rattachement ensuite l'apprend dans la demande d'accord.
+- [ ] AC6 — Avant de confirmer son départ, un élève qui a accepté l'établissement est averti que l'API donnera encore ses notes d'avant le départ, avec la date de fin de l'accès.
 - [ ] AC7 — Une tentative d'écriture par l'API est refusée.
-- [ ] AC8 — Après le départ d'un élève qui avait accepté l'établissement, l'API renvoie encore ses notes d'avant le départ jusqu'à la fin de l'accès, et aucune note plus récente.
+- [ ] AC8 — Après le départ d'un élève qui avait accepté l'établissement, l'API renvoie encore ses notes d'avant le départ jusqu'à la fin de l'accès, et aucune note plus récente ; un élève parti avant l'ouverture de l'accès est absent de la réponse.
 
 ### Dependencies
 s52-school-class-results
@@ -1239,8 +1282,9 @@ s52-school-class-results
 ### Agentic notes
 - Risque : sortie de données personnelles hors de l'application ; chaque récupération est enregistrée.
 - Deux dates distinctes : la période des examens concernés et la fin de l'accès (D-35). Tous les passages sont renvoyés avec leur date (proposition).
-- La notification à l'ouverture de l'accès ne peut pas être coupée. Deux acteurs et huit critères : surveiller la taille au plan.
-- La confirmation de départ de s24-leave-class doit alors annoncer cet accès à l'élève : la compléter ici (D-36).
+- Deux acteurs et huit critères : si le plan déborde, séparer le départ d'un élève (AC6, AC8).
+- La confirmation de départ de s24-leave-class est complétée ici (AC6, D-36).
+- Un élève parti avant l'ouverture n'a pas pu être averti : ses notes ne sortent pas (D-42).
 
 ## Story s55-grades-access-history — Consulter l'historique des accès à ses notes
 Source: docs/prd.md (fonctionnalité 22)
@@ -1309,32 +1353,57 @@ s33-key-usage-cap, s56-school-api-key
 ### Agentic notes
 - Étendre le plafond de s33-key-usage-cap, ne pas le dupliquer.
 
-## Story s58-school-class-key — Fournir ou imposer la clé d'une classe
+## Story s58-school-class-key — Fournir une clé à une classe qui la demande
 Source: docs/prd.md (fonctionnalités 16, 20)
 
-**As a** responsable d'établissement **I want** fournir une clé propre à une classe, ou remplacer celle qu'elle utilise **so that** je maîtrise ce que chaque classe consomme.
+**As a** responsable d'établissement **I want** fournir une clé propre à une classe quand son professeur la demande **so that** je suive ce que cette classe consomme.
 
 ### Complexity
-4
+3
 
 ### Acceptance criteria
-- [ ] AC1 — Un professeur demande une clé propre à sa classe, et le responsable reçoit la demande.
-- [ ] AC2 — Accepter affecte à la classe une clé de l'établissement, avec son propre plafond ; refuser ne change rien, et le professeur reçoit la réponse.
-- [ ] AC3 — Imposer une clé à une classe rattachée la fait payer à la place du moyen choisi par le professeur, qui est prévenu.
-- [ ] AC4 — Tant qu'une clé est imposée, le professeur ne peut pas la changer ; plafond de cette clé atteint, l'IA s'arrête sans revenir au moyen du professeur.
-- [ ] AC5 — Retirer la clé imposée rétablit le moyen de paiement précédent.
-- [ ] AC6 — Le responsable ne voit jamais la clé du professeur, et le professeur ne voit jamais celle de l'établissement.
-- [ ] AC7 — Une classe non rattachée ne peut pas recevoir de clé imposée.
+- [ ] AC1 — Un professeur demande une clé propre à sa classe rattachée, et le responsable reçoit la demande par une notification qui ne peut pas être coupée.
+- [ ] AC2 — Accepter affecte à la classe une clé de l'établissement, avec un plafond propre à la classe fixé par le responsable, et le professeur reçoit la réponse.
+- [ ] AC3 — Refuser ne change rien au moyen de paiement de la classe, et le professeur reçoit la réponse.
+- [ ] AC4 — Le professeur ne voit jamais la clé fournie, même en partie.
+- [ ] AC5 — Pour une classe non rattachée, la demande est refusée.
+- [ ] AC6 — Le responsable reçoit l'alerte avant le plafond ; le professeur voit la dépense de sa classe et ne peut pas changer le plafond.
+- [ ] AC7 — Supprimer une clé fournie à une classe demande une confirmation qui nomme la classe, puis y arrête l'IA avec une explication, jusqu'au choix d'un autre moyen.
 
 ### Dependencies
 s35-class-key-cap, s57-school-key-cap
 
 ### Agentic notes
+- La clé fournie devient le moyen affecté à la classe : étendre la règle de s34-class-api-key, ne pas la dupliquer.
+- Le calcul du plafond et du suivi est celui de s35-class-key-cap ; seuls changent celui qui le fixe et celui qui est alerté (D-43).
+- La clé est choisie parmi celles déjà déposées par l'établissement dans s56-school-api-key (D-38).
+- Imposer une clé sans demande est un autre parcours : voir s63-impose-class-key.
+
+## Story s63-impose-class-key — Imposer une clé à une classe
+Source: docs/prd.md (fonctionnalités 16, 20)
+
+**As a** responsable d'établissement **I want** remplacer le moyen de paiement d'une classe par une clé de l'établissement **so that** je maîtrise ce que chaque classe consomme.
+
+### Complexity
+4
+
+### Acceptance criteria
+- [ ] AC1 — Imposer une clé à une classe rattachée la fait payer à la place du moyen choisi par le professeur, qui est prévenu.
+- [ ] AC2 — Tant qu'une clé est imposée, le professeur ne peut pas la changer.
+- [ ] AC3 — Plafond de la clé imposée atteint, l'IA s'arrête sans revenir au moyen du professeur.
+- [ ] AC4 — Retirer la clé imposée rétablit le moyen de paiement précédent.
+- [ ] AC5 — Le responsable ne voit jamais la clé du professeur, et le professeur ne voit jamais celle de l'établissement.
+- [ ] AC6 — Une classe non rattachée ne peut pas recevoir de clé imposée.
+- [ ] AC7 — Le responsable fixe le plafond de la classe et reçoit l'alerte ; le professeur voit la dépense de sa classe et ne peut pas changer le plafond.
+- [ ] AC8 — Supprimer une clé imposée demande une confirmation qui nomme les classes, puis y arrête l'IA avec une explication, jusqu'au choix d'un autre moyen.
+
+### Dependencies
+s58-school-class-key
+
+### Agentic notes
 - Risque : quatre moyens possibles pour une même classe. Ordre : clé imposée, puis moyen affecté à la classe, puis moyen par défaut de l'établissement, sinon l'IA est fermée.
 - Le professeur ne peut pas changer une clé imposée : proposition.
-- Le plafond, le suivi et l'alerte d'une clé fournie suivent s35-class-key-cap. La demande de clé ne peut pas être coupée.
-- Deux parcours, répondre et imposer : point de découpe si le plan déborde.
-- La clé fournie ou imposée est choisie parmi celles déjà déposées par l'établissement dans s56-school-api-key (D-38).
+- La clé imposée est choisie parmi celles déjà déposées par l'établissement dans s56-school-api-key (D-28, D-38). Le plafond et l'alerte suivent s58-school-class-key (D-43).
 
 ## Story s59-school-plan — Prendre un forfait pour l'établissement
 Source: docs/prd.md (fonctionnalités 17, 20)
@@ -1353,14 +1422,15 @@ Source: docs/prd.md (fonctionnalités 17, 20)
 - [ ] AC6 — Un paiement refusé n'active pas le forfait et affiche l'erreur.
 - [ ] AC7 — Un responsable qui n'est pas bêta-testeur des forfaits n'en voit aucun.
 - [ ] AC8 — À la date prévue, un paiement accepté renouvelle le forfait ; un paiement refusé l'arrête et prévient le responsable.
-- [ ] AC9 — Résilier garde le forfait jusqu'à la fin du mois payé, puis l'arrête sans nouveau paiement.
+- [ ] AC9 — Résilier, être retiré des bêta-testeurs ou être remplacé par un responsable qui n'en est pas un, garde le forfait jusqu'à la fin du mois payé, puis l'arrête sans nouveau paiement.
 
 ### Dependencies
-s46-manage-plan, s48-class-plan, s58-school-class-key
+s46-manage-plan, s48-class-plan, s63-impose-class-key
 
 ### Agentic notes
 - Risque : même règle de paiement que s48-class-plan et s56-school-api-key, à étendre sans la dupliquer.
 - Clé et forfait présents pour l'établissement : le responsable choisit lequel sert par défaut (proposition). Renouvellement et résiliation : comme s46-manage-plan (D-39).
+- Neuf critères : si le plan déborde, séparer le renouvellement et la résiliation (AC8, AC9).
 
 ## Story s60-close-class — Fermer une classe
 Source: docs/prd.md (fonctionnalités 9, 20)
@@ -1371,7 +1441,7 @@ Source: docs/prd.md (fonctionnalités 9, 20)
 3
 
 ### Acceptance criteria
-- [ ] AC1 — Fermer demande une confirmation qui explique les effets.
+- [ ] AC1 — Fermer demande une confirmation qui annonce que les élèves perdent l'accès aux cours de la classe, que plus personne ne peut la rejoindre et que son forfait est résilié.
 - [ ] AC2 — Chaque élève est prévenu et n'accède plus aux cours de la classe.
 - [ ] AC3 — Chaque élève retrouve ses propres résultats.
 - [ ] AC4 — Une invitation, un code ou un lien de la classe est refusé.
@@ -1396,17 +1466,17 @@ Source: docs/prd.md (fonctionnalité 23)
 4
 
 ### Acceptance criteria
-- [ ] AC1 — La suppression demande de confirmer son identité et explique ses effets.
-- [ ] AC2 — Compte supprimé, la connexion est refusée et ses contenus, sa clé et ses résultats sont supprimés.
+- [ ] AC1 — La suppression demande de confirmer son identité, après avoir annoncé que les contenus et les résultats sont effacés, que les partages se ferment et que c'est définitif.
+- [ ] AC2 — Compte supprimé, la connexion est refusée et ses contenus, ses clés et ses résultats sont supprimés.
 - [ ] AC3 — Ses partages se ferment, et les destinataires n'y ont plus accès.
-- [ ] AC4 — L'élève disparaît de ses classes et de ce que voient le professeur et l'établissement.
-- [ ] AC5 — Supprimer le compte d'un professeur ferme d'abord ses classes, après un avertissement qui les nomme ; l'API garde leurs notes jusqu'à la date de fin de l'accès.
+- [ ] AC4 — L'élève disparaît de ses classes et de ce que voient le professeur et l'établissement, y compris par l'API, aussitôt.
+- [ ] AC5 — Un professeur qui a une classe ouverte, ou une classe fermée dont l'accès par API court encore, reçoit un refus qui nomme ces classes.
 - [ ] AC6 — Un responsable d'établissement reçoit un refus qui lui dit de demander d'abord son remplacement à l'administrateur.
 - [ ] AC7 — Un forfait en cours est résilié.
-- [ ] AC8 — Un élève garde la note et la date de ses examens, même si le cours est supprimé avec le compte de son professeur.
+- [ ] AC8 — Un élève garde la note et la date de ses examens, même si le cours est supprimé avec le compte de son auteur.
 
 ### Dependencies
-s17-share-edit, s39-anonymous-question, s24-leave-class, s55-grades-access-history, s59-school-plan, s23-course-feedback, s36-approve-generated, s40-close-class-chat, s43-admin-view-as, s60-close-class, s04-google-sign-in
+s17-share-edit, s39-anonymous-question, s24-leave-class, s55-grades-access-history, s46-manage-plan, s23-course-feedback, s36-approve-generated, s40-close-class-chat, s43-admin-view-as, s60-close-class, s04-google-sign-in
 
 ### Agentic notes
 - Risque : suppression définitive qui touche tous les rôles et le paiement ; aucun reste visible par une autre personne.
@@ -1414,7 +1484,30 @@ s17-share-edit, s39-anonymous-question, s24-leave-class, s55-grades-access-histo
 - Dans une discussion de classe, le nom de l'auteur supprimé est retiré.
 - Durées de conservation légales non vérifiées.
 - Un compte Google sans mot de passe confirme son identité en repassant par Google.
-- L'accord donné pour l'API survit au compte du professeur (D-30), et s'arrête à la date de fin de l'accès.
-- Point de découpe si le plan déborde : la suppression du compte d'un professeur.
+- Le refus opposé au professeur (AC5) est provisoire : s64-delete-teacher-account le remplace par la fermeture de ses classes.
+- Le refus opposé au responsable (AC6) et la note gardée par l'élève (AC8) sont des propositions.
 - Les signalements et les traces d'accès sont gardés sans le nom de la personne (proposition, à vérifier avec le RGPD).
-- Supprimer son compte retire aussi l'élève de l'API aussitôt, contrairement à un simple départ de la classe.
+- Supprimer son compte retire aussi l'élève de l'API aussitôt, contrairement à un simple départ de la classe (D-40).
+
+## Story s64-delete-teacher-account — Supprimer un compte qui a des classes
+Source: docs/prd.md (fonctionnalités 20, 23)
+
+**As a** professeur **I want** supprimer mon compte même si j'ai des classes **so that** je reprenne le contrôle de mes données sans laisser de classe à l'abandon.
+
+### Complexity
+4
+
+### Acceptance criteria
+- [ ] AC1 — Avant la confirmation, un avertissement nomme chaque classe ouverte et annonce sa fermeture.
+- [ ] AC2 — Annuler ne ferme aucune classe et ne supprime rien.
+- [ ] AC3 — Confirmer ferme les classes, avec les mêmes effets que s60-close-class, puis supprime le compte.
+- [ ] AC4 — Chaque élève des classes fermées est prévenu de la fermeture.
+- [ ] AC5 — L'API renvoie encore les notes des classes du professeur, déjà fermées ou non, jusqu'à la date de fin de l'accès.
+
+### Dependencies
+s60-close-class, s61-delete-account
+
+### Agentic notes
+- Remplace le refus provisoire de s61-delete-account (AC5).
+- Risque : suppression définitive qui touche plusieurs classes et leurs élèves. La fermeture et la suppression aboutissent ensemble ou pas du tout : aucune classe ouverte sans professeur.
+- L'accord donné pour l'API survit au compte du professeur (D-24, D-30), et s'arrête à la date de fin de l'accès.

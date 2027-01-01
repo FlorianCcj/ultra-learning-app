@@ -82,7 +82,7 @@ Scale: 1 trivial CRUD · 2 form + persistence + list · 3 business logic / sever
 - Toute personne inscrite peut apprendre, créer et partager.
 - Créer une classe fait de cette personne le professeur de la classe.
 - L'administrateur de l'application crée un établissement et nomme son responsable.
-- L'administrateur peut remplacer le responsable d'un établissement.
+- L'administrateur peut remplacer le responsable d'un établissement. Le responsable, ou son remplaçant, doit déjà avoir un compte.
 - L'établissement propose à un professeur de le rattacher ; le professeur accepte ou refuse.
 - Une même personne peut cumuler plusieurs rôles.
 
@@ -97,7 +97,7 @@ Scale: 1 trivial CRUD · 2 form + persistence + list · 3 business logic / sever
 
 - Le document reste la base. Ce qui vient d'Internet cite sa source.
 - Une personne relit le contenu avant de le publier.
-- Dans une classe, le professeur choisit si un cours généré par un élève attend son approbation avant d'être visible.
+- Dans une classe, le professeur choisit si un cours généré par un élève attend son approbation avant d'être visible. Cela vaut pour tout cours généré, même hors de la classe ; un cours approuvé puis modifié attend une nouvelle approbation.
 
 #### Règles : rejoindre une classe
 
@@ -116,7 +116,7 @@ Scale: 1 trivial CRUD · 2 form + persistence + list · 3 business logic / sever
 
 - Si la classe est rattachée plus tard à un établissement, l'accord de l'élève est redemandé avant toute communication à l'établissement. Ce rattachement est définitif : une classe rattachée ne peut pas être détachée.
 - Si la classe est déjà rattachée à un établissement, l'élève donne deux réponses : une pour la classe, une pour l'établissement. Il peut accepter la classe et refuser l'établissement.
-- L'élève peut quitter la classe à tout moment : plus rien de nouveau n'est communiqué. Le professeur garde les résultats d'avant le départ. Si l'élève avait accepté l'établissement, l'API lui donne encore ses notes d'avant le départ, jusqu'à la fin de l'accès accordé. L'élève est averti des deux.
+- L'élève peut quitter la classe à tout moment : plus rien de nouveau n'est communiqué. Le professeur garde les résultats d'avant le départ. Si l'élève avait accepté l'établissement, l'API lui donne encore ses notes d'avant le départ, jusqu'à la fin de l'accès accordé. L'élève est averti des deux. S'il supprime son compte, il disparaît aussitôt de l'API. S'il est parti avant l'ouverture de l'accès, ses notes n'y figurent pas.
 
 #### Règles : accès aux données d'un élève
 
@@ -142,6 +142,8 @@ Scale: 1 trivial CRUD · 2 form + persistence + list · 3 business logic / sever
 | Demande d'accès reçue par le professeur | non, elle attend une réponse |
 | Accès à ses données personnelles | non, elle protège la personne |
 
+« Canal au choix » : au moins un canal, l'application ou l'e-mail, reste actif.
+
 #### Règles : signaler un problème
 
 - Tout utilisateur connecté peut signaler. L'application lui rappelle de masquer les données personnelles visibles sur ses images.
@@ -164,7 +166,9 @@ Dans une classe, le premier moyen présent paie :
 
 Une personne ou un établissement peut enregistrer plusieurs clés. Chacune a un nom et un plafond général.
 
-Une clé affectée à une classe a un plafond propre à la classe. La dépense de la classe compte aussi dans le plafond général de cette clé.
+Une clé affectée à une classe a un plafond propre à la classe. La dépense de la classe compte aussi dans le plafond général de cette clé. Si la clé appartient à l'établissement, son responsable fixe ce plafond et reçoit l'alerte ; le professeur voit seulement la dépense de sa classe.
+
+Supprimer une clé encore utilisée par une classe y arrête l'IA, avec une explication, jusqu'au choix d'un autre moyen.
 
 Sans aucun moyen, l'IA est fermée. Tout le reste fonctionne : écrire ses leçons, flashcards, quiz et examens, et recevoir des partages. La clé personnelle du professeur ne sert à la classe que s'il l'y affecte. Forfait épuisé ou plafond atteint : l'IA s'arrête, et le niveau au-dessus ne paie jamais à la place.
 
@@ -189,7 +193,7 @@ Sans aucun moyen, l'IA est fermée. Tout le reste fonctionne : écrire ses leço
 #### Règles : bêta-testeurs
 
 - Une fonctionnalité en avance de phase est dans l'un de ces trois états : désactivée, ouverte aux bêta-testeurs, ouverte à tous.
-- L'administrateur choisit les bêta-testeurs, fonctionnalité par fonctionnalité, et peut en retirer un. Un forfait déjà payé reste alors utilisable jusqu'à la fin du mois payé, sans renouvellement.
+- L'administrateur choisit les bêta-testeurs, fonctionnalité par fonctionnalité, et peut en retirer un. Un forfait déjà payé reste alors utilisable jusqu'à la fin du mois payé, sans renouvellement. Il en va de même du forfait d'un établissement dont le nouveau responsable n'est pas bêta-testeur.
 - Une personne qui n'est pas choisie ne voit pas la fonctionnalité et ne peut pas l'utiliser.
 - Les forfaits suivent ces trois états.
 
@@ -299,11 +303,20 @@ Aucune comparaison avec des produits concurrents : elle n'a pas été vérifiée
 | D-37 | Un élève invité dans une classe rattachée peut accepter la classe et refuser l'établissement |
 | D-38 | Une personne ou un établissement peut avoir plusieurs clés d'API, chacune avec un nom et un plafond |
 | D-39 | Le forfait d'établissement se renouvelle et se résilie comme le forfait personnel |
+| D-40 | Un élève qui supprime son compte disparaît aussitôt de l'API, contrairement à un élève qui quitte la classe (D-36) |
+| D-41 | L'approbation du professeur vaut pour tout cours généré par un élève, quel que soit son chemin vers la classe ; un cours approuvé puis modifié attend une nouvelle approbation |
+| D-42 | Un élève parti avant l'ouverture de l'accès par API n'y figure pas |
+| D-43 | Le responsable fixe le plafond de classe d'une clé de l'établissement et reçoit l'alerte ; le professeur voit seulement la dépense de sa classe |
+| D-44 | Supprimer une clé encore utilisée par une classe y arrête l'IA jusqu'au choix d'un autre moyen |
+| D-45 | Une notification « canal au choix » garde au moins un canal actif |
+| D-46 | Un responsable d'établissement doit déjà avoir un compte ; s'il est remplacé par une personne qui n'est pas bêta-testeur, le forfait va jusqu'à la fin du mois payé, sans renouvellement |
 
 ## Historique
 
 | Version | Date | Changement |
 |---|---|---|
+| 1.10 | 2027-01-01 | Approbation de tout cours généré, départ avant l'accès par API, plafond et suppression des clés, canal minimal, responsable |
+| 1.9 | 2027-01-01 | Effet de la suppression du compte d'un élève sur l'API |
 | 1.8 | 2027-01-01 | Nom demandé en classe, deux dates pour l'API, départ et refus d'un élève, plusieurs clés, forfait d'établissement |
 | 1.7 | 2026-12-28 | Rattachement définitif d'une classe, fin des forfaits, usage sans IA |
 | 1.6 | 2026-12-28 | Plafonds combinés, notes par API après la fermeture d'une classe |

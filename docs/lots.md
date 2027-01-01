@@ -1,6 +1,6 @@
 # Lots · Ultra Learning App
 
-> Ce qu'on livre, et dans quel ordre. Sources : [prd.md](prd.md) version 1.8, [stories.md](stories.md), [chiffrage.md](chiffrage.md). En jours-homme.
+> Ce qu'on livre, et dans quel ordre. Sources : [prd.md](prd.md) version 1.10, [stories.md](stories.md), [chiffrage.md](chiffrage.md). En jours-homme.
 
 **Prérequis** : la fondation (architecture, setup, CI, design system), posée au jalon 04. Elle ne fait partie d'aucun lot.
 
@@ -50,19 +50,22 @@ Mes testeurs s'inscrivent et me préviennent qu'ils sont inscrits. Je leur parta
 | Lot | Ce qu'on peut faire de plus | Stories | Nombre | Sans IA | Avec IA |
 |---|---|---|---|---|---|
 | 2 · Classes | Se connecter avec Google, partager en modification, créer et suivre une classe | s04, s17 à s24 | 9 | 29 | 11 |
-| 3 · L'IA prépare le cours | Transformer un document en cours, avec une clé et des plafonds | s25 à s35 | 11 | 34 | 12,75 |
+| 3 · L'IA prépare le cours | Transformer un document en cours, avec une clé et des plafonds | s25 à s35, s62 | 12 | 36 | 13,5 |
 | 4 · Discuter et administrer | Discuter avec l'IA, signaler un problème, choisir des bêta-testeurs | s36 à s44 | 9 | 29 | 11 |
 | 5 · Forfaits | Utiliser l'IA sans clé, seul ou en classe | s45 à s48 | 4 | 14 | 5,25 |
-| 6 · Établissements | Regrouper professeurs et classes, récupérer les notes, supprimer son compte | s49 à s61 | 13 | 45 | 17 |
+| 6 · Établissements | Regrouper professeurs et classes, récupérer les notes, supprimer son compte | s49 à s61, s63, s64 | 15 | 51 | 19,25 |
 
-Tous les lots : 61 stories, 184 jours-homme sans IA et 70 avec. La fondation ajoute 10 et 4 jours.
+Tous les lots : 64 stories, 192 jours-homme sans IA et 73 avec. La fondation ajoute 10 et 4 jours.
 
 ### Ce qui fixe l'ordre
 
 - Chaque lot ne dépend que des précédents.
 - s15 et s16 se livrent ensemble : sinon, une personne sans compte ne reçoit rien.
 - s34 et s35 se livrent ensemble : une clé affectée à une classe a tout de suite son plafond.
+- s62 passe avant s34 : on dépose dans une classe avant de lui affecter une clé.
 - s45, s46 et s47 se livrent ensemble : aucun forfait n'est ouvert sans suivi ni plafond global.
+- s56 et s57 se livrent ensemble : une clé d'établissement a tout de suite son plafond.
+- s63 passe après s58, et s64 après s61.
 - Aucun vrai établissement avant la vérification du RGPD : le lot 6 en dépend.
 
 L'ordre des lots supplémentaires sera revu après chaque livraison, selon les besoins des utilisateurs.

@@ -67,6 +67,7 @@ Forfaits : aucun. Une seule ligne hors grille, la fondation.
 | s31-generate-tests | 4 | 4 | 1,5 |
 | s32-web-sources | 4 | 4 | 1,5 |
 | s33-key-usage-cap | 3 | 2 | 0,75 |
+| s62-class-document | 3 | 2 | 0,75 |
 | s34-class-api-key | 4 | 4 | 1,5 |
 | s35-class-key-cap | 3 | 2 | 0,75 |
 | s36-approve-generated | 3 | 2 | 0,75 |
@@ -91,28 +92,30 @@ Forfaits : aucun. Une seule ligne hors grille, la fondation.
 | s55-grades-access-history | 2 | 1 | 0,5 |
 | s56-school-api-key | 4 | 4 | 1,5 |
 | s57-school-key-cap | 3 | 2 | 0,75 |
-| s58-school-class-key | 4 | 4 | 1,5 |
+| s58-school-class-key | 3 | 2 | 0,75 |
+| s63-impose-class-key | 4 | 4 | 1,5 |
 | s59-school-plan | 4 | 4 | 1,5 |
 | s60-close-class | 3 | 2 | 0,75 |
 | s61-delete-account | 4 | 4 | 1,5 |
-| **Total** | 61 stories | **194** | **74** |
+| s64-delete-teacher-account | 4 | 4 | 1,5 |
+| **Total** | 64 stories | **202** | **77** |
 
 ### Contrôle
 
 | Complexité | Stories | Sans IA | Avec IA |
 |---|---|---|---|
 | 2 | 8 | 8 | 4 |
-| 3 | 18 | 36 | 13,5 |
-| 4 | 35 | 140 | 52,5 |
+| 3 | 20 | 40 | 15 |
+| 4 | 36 | 144 | 54 |
 | Fondation | — | 10 | 4 |
-| **Total** | 61 | **194** | **74** |
+| **Total** | 64 | **202** | **77** |
 
-Prix client (théorique) : **67 000 €**, un forfait entre les deux totaux × 500 € par jour (37 000 € avec IA, 97 000 € sans IA) · Le milieu : le client paie 30 000 € de moins que sans IA, et il reste 30 000 € de marge si des stories dépassent. 500 € par jour est le tarif de la formation.
+Prix client (théorique) : **70 000 €**, un forfait entre les deux totaux × 500 € par jour (38 500 € avec IA, 101 000 € sans IA), arrondi au millier · Le milieu : le client paie 31 000 € de moins que sans IA, et il reste 31 500 € de marge si des stories dépassent. 500 € par jour est le tarif de la formation.
 
 **Ce prix est théorique** : c'est un projet personnel, il ne sera pas vendu.
 
-Recalcul à l'aveugle (jours-homme sans IA) : 194 · écart : 0 %
+Recalcul par script depuis [stories.md](stories.md), le 1er janvier 2027 (jours-homme sans IA) : 202 · écart : 0 %
 
 ## À surveiller
 
-La grille donne 4 jours à chaque story notée 4, même aux plus larges. Celles-ci risquent de dépasser : s43 (voir l'application comme la personne), s54 (notes par API), s58 (clé d'une classe) et s61 (supprimer son compte). Leur note reste juste, car aucune n'atteint les signaux d'un 5. Elles seront revues à la recherche.
+La grille donne 4 jours à chaque story notée 4, même aux plus larges. Celles-ci risquent de dépasser : s43 (voir l'application comme la personne), s54 (notes par API) et s61 (supprimer son compte). Leur note reste juste, car aucune n'atteint les signaux d'un 5. Elles seront revues à la recherche.
