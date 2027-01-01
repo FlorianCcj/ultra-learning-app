@@ -42,6 +42,14 @@ Raison :
 
 Option écartée : TypeScript
 
+### Front
+
+Choix : React + Vite, en TypeScript
+
+Raison : l'API est déjà en Go, le front n'a donc pas besoin d'un deuxième serveur. Le binaire Go peut servir ses fichiers : une seule application à déployer.
+
+Option écartée : Next.js, l'exemple du formateur. Il ajoute un serveur Node. Je perds le rendu côté serveur, utile surtout pour la landing page, qui sera traitée avec le design system.
+
 ### Contrat de l'API
 
 Choix : OpenAPI. Un fichier décrit chaque route, et les types du front en sont générés.
@@ -133,3 +141,35 @@ Services comparés le 1er janvier 2027 :
 | Brevo | 300 par jour | Non trouvé | Fait aussi le marketing, inutile ici |
 
 À revoir avant d'ouvrir à un vrai établissement : des adresses d'élèves seront stockées aux États-Unis, et le RGPD n'est pas encore vérifié ([prd.md](prd.md)). Comme l'envoi passe par SMTP, changer de service touche surtout la configuration et le DNS.
+
+## Tâches en arrière-plan
+
+Choix : River, une bibliothèque Go.
+
+Raison : la génération d'un cours est longue et les notifications sont programmées. River garde ses tâches dans Postgres, sans service de plus.
+
+Options écartées : Inngest, choisi dans la vidéo du formateur ; Redis.
+
+## Fichiers
+
+Choix : un stockage compatible S3, pour les documents déposés et les images. Le fournisseur se choisira avec l'hébergement.
+
+Raison : les fichiers ne vont ni dans la base ni sur le disque du serveur, et le fournisseur reste remplaçable.
+
+Options écartées : le disque du serveur ; la base de données.
+
+## Hébergement
+
+Choix : à décider avec `/ztp-architect`, qui comparera les offres et leurs prix. Contraintes :
+
+- une image Docker ;
+- une région en Europe, de préférence ;
+- un processus qui tourne en continu, pour River ;
+- 50 € par mois au maximum pendant la phase de test, IA comprise ([prd.md](prd.md)).
+
+Option écartée : Vercel, pensé d'abord pour Next.js.
+
+## Points ouverts
+
+- **Fournisseur d'IA** : à comparer pendant `/ztp-architect`. Il faut la recherche Internet.
+- **Paiement** : fictif pendant la phase de test, le service se choisira plus tard.
