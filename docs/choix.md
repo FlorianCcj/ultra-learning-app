@@ -70,3 +70,35 @@ Choix : dans le code, dans la couche service de l'API. Les règles combinent le 
 Raison : mes règles dépendent des classes, des établissements et des partages. Elles sont plus faciles à écrire, à relire et à tester en Go qu'en SQL. Elles sont à un seul endroit, et la future application mobile passera par la même API, donc par les mêmes contrôles.
 
 Option écartée : les droits dans la base (RLS).
+
+## Base de données
+
+Choix : Postgres, chez un service géré. Le fournisseur se choisira avec `/ztp-architect`, en même temps que l'hébergement, de préférence dans une région en Europe à cause des données d'élèves.
+
+Raison : mes données sont reliées entre elles : cours, leçons, classes, élèves, notes. Je prends un service géré pour ne pas m'occuper des sauvegardes et du serveur.
+
+Options écartées : SQLite ou Turso ; une base NoSQL ; Postgres hébergé moi-même.
+
+## ORM
+
+Choix : pas d'ORM, mais sqlc. Le SQL est écrit à la main, et sqlc génère le code Go typé. Il lit le schéma dans les migrations, seul endroit où il est décrit.
+
+Raison : je veux voir et relire le vrai SQL, avec des types générés qui suivent le schéma. Une colonne inventée par un agent est bloquée avant l'exécution.
+
+Option écartée : un ORM Go (GORM, Ent).
+
+## Migrations
+
+Choix : goose.
+
+- Créer une migration : `goose create <nom> sql`.
+- L'appliquer : `goose up`, en local à la main, en production par la CI.
+
+Raison : chaque changement de la base est un fichier versionné dans git, relu, puis appliqué par la CI. Personne ne touche la base de production à la main.
+
+Règles :
+
+- Une migration appliquée ne se modifie jamais. Une correction est une nouvelle migration.
+- Une migration qui supprime des données est signalée et relue avant d'être appliquée.
+
+Options écartées : des scripts maison ; Atlas.
