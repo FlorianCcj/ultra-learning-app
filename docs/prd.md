@@ -103,6 +103,7 @@ Scale: 1 trivial CRUD · 2 form + persistence + list · 3 business logic / sever
 
 - Le professeur invite par e-mail, ou partage un **code** ou un **lien**. À la création du code ou du lien, il peut limiter le nombre d'utilisations et la durée de validité.
 - Une personne sans compte en crée un, puis répond à l'invitation.
+- L'inscription ne demande pas de nom. L'application le demande quand la personne crée sa première classe ou accepte d'en rejoindre une ; il est modifiable ensuite.
 - Quel que soit le moyen, l'élève décide : il **accepte ou refuse**. S'il a déjà un compte et qu'il est invité par e-mail, il reçoit aussi une notification dans l'application. Tant qu'il n'a pas accepté, il n'est pas dans la classe et rien n'est communiqué.
 - L'invitation affiche, avant la réponse, qui verra quoi :
 
@@ -114,12 +115,13 @@ Scale: 1 trivial CRUD · 2 form + persistence + list · 3 business logic / sever
 | Personne dans la classe | Les decks, cours et révisions hors de la classe, les discussions privées avec l'IA, la clé d'API et le forfait personnels |
 
 - Si la classe est rattachée plus tard à un établissement, l'accord de l'élève est redemandé avant toute communication à l'établissement. Ce rattachement est définitif : une classe rattachée ne peut pas être détachée.
-- L'élève peut quitter la classe à tout moment : plus rien de nouveau n'est communiqué. Le professeur garde les résultats d'avant le départ, et l'élève en est averti.
+- Si la classe est déjà rattachée à un établissement, l'élève donne deux réponses : une pour la classe, une pour l'établissement. Il peut accepter la classe et refuser l'établissement.
+- L'élève peut quitter la classe à tout moment : plus rien de nouveau n'est communiqué. Le professeur garde les résultats d'avant le départ. Si l'élève avait accepté l'établissement, l'API lui donne encore ses notes d'avant le départ, jusqu'à la fin de l'accès accordé. L'élève est averti des deux.
 
 #### Règles : accès aux données d'un élève
 
 - **Dans l'application** : l'établissement demande, le professeur accepte ou refuse. Sans réponse, l'accès reste fermé. L'élève est prévenu à chaque consultation.
-- **Par API** : le professeur donne son accord une fois, pour une classe et une période, et peut le retirer à tout moment. Si la classe ferme, l'accès continue jusqu'à la fin de cette période. Les élèves sont prévenus à l'ouverture de l'accès, et chacun peut consulter l'historique des accès à ses notes.
+- **Par API** : le professeur donne son accord une fois, pour une classe, et peut le retirer à tout moment. Il fixe deux choses distinctes : la période des examens concernés, et la date de fin de l'accès. Si la classe ferme, l'accès continue jusqu'à cette date. Les élèves sont prévenus à l'ouverture de l'accès, et chacun peut consulter l'historique des accès à ses notes.
 - **Administrateur** : son accès est limité autant que possible, mais jamais bloqué quand il doit débugger. Il n'a pas d'accord à demander : il part d'un signalement ou écrit un motif. Il peut agir si le débogage l'exige, et chaque action est enregistrée. L'accès est enregistré et la personne prévenue.
 
 #### Règles : notifications
@@ -160,11 +162,14 @@ Dans une classe, le premier moyen présent paie :
 2. Le moyen affecté à la classe : la clé du professeur, une clé propre à la classe fournie par l'établissement à sa demande, ou un forfait de classe.
 3. Le moyen par défaut de l'établissement : sa clé ou son forfait.
 
+Une personne ou un établissement peut enregistrer plusieurs clés. Chacune a un nom et un plafond général.
+
 Une clé affectée à une classe a un plafond propre à la classe. La dépense de la classe compte aussi dans le plafond général de cette clé.
 
 Sans aucun moyen, l'IA est fermée. Tout le reste fonctionne : écrire ses leçons, flashcards, quiz et examens, et recevoir des partages. La clé personnelle du professeur ne sert à la classe que s'il l'y affecte. Forfait épuisé ou plafond atteint : l'IA s'arrête, et le niveau au-dessus ne paie jamais à la place.
 
 - Un forfait est un abonnement mensuel. Les prix seront fixés plus tard.
+- Les forfaits de la personne, de la classe et de l'établissement suivent les mêmes règles de renouvellement et de résiliation : renouvelé chaque mois, et, une fois résilié, utilisable jusqu'à la fin du mois payé.
 - Les forfaits s'activent ou se désactivent par configuration. **Pour l'instant, ils sont ouverts aux bêta-testeurs seulement** : les autres personnes n'en voient aucun et paient l'IA avec une clé d'API.
 - Pendant la phase de test, le paiement est fictif.
 
@@ -288,11 +293,18 @@ Aucune comparaison avec des produits concurrents : elle n'a pas été vérifiée
 | D-31 | Une classe rattachée à un établissement ne peut pas être détachée |
 | D-32 | Un bêta-testeur retiré garde son forfait jusqu'à la fin du mois payé ; fermer une classe résilie son forfait |
 | D-33 | Sans moyen de payer l'IA, tout le reste de l'application fonctionne |
+| D-34 | Le nom est demandé à la création ou à l'entrée dans une classe, pas à l'inscription |
+| D-35 | L'accord pour l'API a deux dates distinctes : la période des examens concernés et la fin de l'accès ; « la fin de la période accordée » de D-30 devient la fin de l'accès |
+| D-36 | Après le départ d'un élève, l'API donne encore à l'établissement ses notes d'avant le départ, jusqu'à la fin de l'accès ; l'élève en est averti |
+| D-37 | Un élève invité dans une classe rattachée peut accepter la classe et refuser l'établissement |
+| D-38 | Une personne ou un établissement peut avoir plusieurs clés d'API, chacune avec un nom et un plafond |
+| D-39 | Le forfait d'établissement se renouvelle et se résilie comme le forfait personnel |
 
 ## Historique
 
 | Version | Date | Changement |
 |---|---|---|
+| 1.8 | 2027-01-01 | Nom demandé en classe, deux dates pour l'API, départ et refus d'un élève, plusieurs clés, forfait d'établissement |
 | 1.7 | 2026-12-28 | Rattachement définitif d'une classe, fin des forfaits, usage sans IA |
 | 1.6 | 2026-12-28 | Plafonds combinés, notes par API après la fermeture d'une classe |
 | 1.5 | 2026-12-28 | Règle de paiement d'une classe, élèves visibles de l'établissement |

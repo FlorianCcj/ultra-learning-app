@@ -1,6 +1,6 @@
 # Lots · Ultra Learning App
 
-> Ce qu'on livre, et dans quel ordre. Sources : [prd.md](prd.md) version 1.7, [stories.md](stories.md), [chiffrage.md](chiffrage.md). En jours-homme.
+> Ce qu'on livre, et dans quel ordre. Sources : [prd.md](prd.md) version 1.8, [stories.md](stories.md), [chiffrage.md](chiffrage.md). En jours-homme.
 
 **Prérequis** : la fondation (architecture, setup, CI, design system), posée au jalon 04. Elle ne fait partie d'aucun lot.
 
