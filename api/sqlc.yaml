@@ -1,0 +1,10 @@
+version: "2"
+sql:
+  # One entry per feature: its queries live next to its repository.
+  - engine: sqlite
+    schema: migrations
+    queries: internal/features/health/queries.sql
+    gen:
+      go:
+        package: healthdb
+        out: internal/features/health/healthdb

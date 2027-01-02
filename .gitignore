@@ -11,3 +11,9 @@
 .claude/settings.local.json
 .ztp-hooks/.previous-hooks-path
 .DS_Store
+
+# Build
+/api/bin/
+
+# Vercel
+.vercel

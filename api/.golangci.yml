@@ -1,0 +1,9 @@
+version: "2"
+linters:
+  default: standard
+  enable: [bodyclose, errorlint, gosec, misspell, noctx, rowserrcheck, sqlclosecheck, unconvert]
+formatters:
+  enable: [gofmt, goimports]
+  settings:
+    goimports:
+      local-prefixes: [ultra-learning-app]

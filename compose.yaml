@@ -1,0 +1,19 @@
+# Local libSQL server, the engine used by Turso Cloud. Several databases live in
+# it: one for development, one per story worktree, one per test.
+name: ultra-learning-app
+services:
+  libsql:
+    image: ghcr.io/tursodatabase/libsql-server@sha256:df2fc3d8753aa096b0df0d1f2a16d6009442992f62b2bc6292d96b8a3f5f6de9
+    command:
+      - sqld
+      - --enable-namespaces
+      - --http-listen-addr=0.0.0.0:8080
+      - --admin-listen-addr=0.0.0.0:8081
+      - --db-path=/var/lib/sqld/data.sqld
+    ports:
+      - "127.0.0.1:${LIBSQL_PORT:-8090}:8080"
+      - "127.0.0.1:${LIBSQL_ADMIN_PORT:-8091}:8081"
+    volumes:
+      - libsql:/var/lib/sqld
+volumes:
+  libsql:
