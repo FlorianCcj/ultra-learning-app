@@ -313,14 +313,14 @@ Full suite:        execute-end
 E2E stage:         ship
 E2E scope:         story
 E2E smoke:         —
-E2E targets:       —
+E2E targets:       chromium
 Build stage:       ship-if-route
 Issue tracker:     github
 Worktree root:     .worktrees/
 Sandbox port base: 3000
-Sandbox vars:      —
-Sandbox schema:    —
-Sandbox reset:     —
+Sandbox vars:      WEB_PORT, PORT, DB_NAME
+Sandbox schema:    api/migrations/
+Sandbox reset:     make db-reset
 Intent source:     repo
 Intent read:       —
 Intent write:      —
@@ -384,10 +384,10 @@ again, and a tool it does not name is never proposed — no browser test on a pr
 no browser.
 
 ```
-Product type:       —
-Target environment: —
-UI check:           —
-E2E tool:           —
+Product type:       web app
+Target environment: browser
+UI check:           browser via playwright
+E2E tool:           playwright
 ```
 
 | Setting | What it says |
@@ -400,15 +400,15 @@ E2E tool:           —
 ## Project commands
 
 ```
-Package manager:   —
-Test:              —
-Test focused:      —
-Typecheck:         —
-E2E:               —
-Build:             —
+Package manager:   pnpm (web), go modules (api)
+Test:              make db-up test
+Test focused:      ./scripts/test-files.sh {files}
+Typecheck:         make typecheck
+E2E:               make e2e
+Build:             make build
 Deploy:            —
-Smoke test:        —
-Rollback:          —
+Smoke test:        make smoke
+Rollback:          make rollback to=<previous deployment url>
 Deployment logs:   —
 Error tracking:    —
 Performance signals: —
@@ -441,12 +441,33 @@ command/script must be trusted and outside the replay; use `ZTP_EVAL_SOURCE` to 
 
 ## Project conventions
 
-<< structure, stack, patterns, naming, commit rules — filled by /ztp-architect, as rules an agent can apply >>
+**Commands.** `make help` lists them. Tool versions are pinned in the `Makefile`, never installed globally.
+
+**Contract first.** A route starts in `openapi.yaml`, then `make generate`. Never edit a generated file: `*.gen.go`, `*.gen.ts`, `internal/features/*/*db/`. Commit generated code with its source.
+
+**One folder per feature.** `api/internal/features/<feature>/` and `web/src/features/<feature>/`, same name on both sides. Shared technical code goes to `api/internal/platform/` and `web/src/shared/`. `health` is the model to copy.
+
+**Errors.** The API always answers `{code, message}`. `code` is stable snake_case. Internal detail goes to the log, never to the response. In Go, wrap with `fmt.Errorf("context: %w", err)` and compare with `errors.Is`.
+
+**Configuration.** Environment variables only, read in `api/internal/platform/config/` or `vite.config.ts`, each with a working default and a line in `.env.example`. A secret never has a default.
+
+**No CGO.** A Go dependency that needs a C compiler is refused.
+
+**Language.** Code, comments and commits in English. Text shown to users and documents in `docs/` in French.
+
+**Story sandbox.** In the worktree's `.env`: `WEB_PORT` = 3000 + story number, `PORT` = 4000 + story number, `DB_NAME` = `s<number>` when the story needs its own database, then `make db-create migrate`. The libSQL server is shared by every worktree.
+
+**Commits.** `type(scope): description`, with the story id or the feature as scope.
 
 ### Zone rules
 
-<< written by /ztp-architect, Step 6 — the detail lives only in the rule file; this table points to it, with the same `paths` >>
+Read a zone's rule before editing a file under its paths.
 
 | Zone | Paths | Rule | Summary |
 |---|---|---|---|
-| << zone >> | `<< **/src/… /** >>` | .claude/rules/<< zone >>.md | << one line >> |
+| Handlers | `**/api/internal/features/*/handler.go` | .claude/rules/api-handlers.md | HTTP to service, no business rule |
+| Services | `**/api/internal/features/*/service.go` | .claude/rules/api-services.md | Rules and permissions, no HTTP, no SQL |
+| Data access | `**/api/internal/features/*/repository.go`, `**/api/internal/features/*/queries.sql`, `**/api/migrations/**` | .claude/rules/api-data.md | SQL in queries.sql, immutable migrations |
+| Components | `**/web/src/features/**/*.tsx` | .claude/rules/web-components.md | Data through hooks, three states |
+| Front data | `**/web/src/features/**/use*.ts`, `**/web/src/shared/api/**` | .claude/rules/web-data.md | TanStack Query and the typed client |
+| Tests | `**/api/**/*_test.go`, `**/web/src/**/*.test.ts`, `**/web/src/**/*.test.tsx`, `**/web/e2e/**` | .claude/rules/tests.md | Stub, real database, component, end to end |

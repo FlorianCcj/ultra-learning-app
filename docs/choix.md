@@ -1,6 +1,8 @@
 # Choix · Ultra Learning App
 
-> Mes préférences, avant `/ztp-architect`, qui les reprendra. Chaque décision aura ensuite son ADR.
+> Mes préférences, reprises par `/ztp-architect` le 2 janvier 2027. Chaque décision a son ADR dans [decisions/](decisions/), qui fait foi.
+>
+> **Deux choix ont changé ce jour-là** : la base (Turso remplace Postgres) et l'hébergement (Vercel, d'abord écarté). L'ancien choix reste noté dans sa section.
 
 ## Architecture
 
@@ -46,7 +48,7 @@ Option écartée : TypeScript
 
 Choix : React + Vite, en TypeScript
 
-Raison : l'API est déjà en Go, le front n'a donc pas besoin d'un deuxième serveur. Le binaire Go peut servir ses fichiers : une seule application à déployer.
+Raison : l'API est déjà en Go, le front n'a donc pas besoin d'un deuxième serveur. Vercel sert ses fichiers, à la même adresse que l'API ([ADR 010](decisions/010-hebergement-vercel.md)).
 
 Option écartée : Next.js, l'exemple du formateur. Il ajoute un serveur Node. Je perds le rendu côté serveur, utile surtout pour la landing page, qui sera traitée avec le design system.
 
@@ -70,7 +72,7 @@ Option écartée : par couches seules. Le code d'une même feature serait disper
 
 Choix : Authboss, une bibliothèque Go, dans l'API. Les sessions sont en base, pour pouvoir fermer toutes celles d'un compte quand le mot de passe change.
 
-Raison : je ne veux pas écrire moi-même la gestion des mots de passe. Une bibliothèque existante couvre déjà l'inscription, la vérification de l'e-mail, le mot de passe oublié et Google. Je la garde dans l'API pour rester sur un seul binaire, sans service de plus à déployer et à maintenir.
+Raison : je ne veux pas écrire moi-même la gestion des mots de passe. Une bibliothèque existante couvre déjà l'inscription, la vérification de l'e-mail, le mot de passe oublié et Google. Je la garde dans l'API, sans service de plus à déployer et à maintenir.
 
 Options écartées : un service séparé (Ory Kratos, Zitadel) ; tout écrire à la main.
 
@@ -89,11 +91,13 @@ Option écartée : les droits dans la base (RLS).
 
 ## Base de données
 
-Choix : Postgres, chez un service géré. Le fournisseur se choisira avec `/ztp-architect`, en même temps que l'hébergement, de préférence dans une région en Europe à cause des données d'élèves.
+Choix : SQLite chez Turso, un service géré, dans une région en Europe à cause des données d'élèves ([ADR 003](decisions/003-sqlite-turso.md)).
 
-Raison : mes données sont reliées entre elles : cours, leçons, classes, élèves, notes. Je prends un service géré pour ne pas m'occuper des sauvegardes et du serveur.
+Raison : mes données sont reliées entre elles : cours, leçons, classes, élèves, notes. Je prends un service géré pour ne pas m'occuper des sauvegardes et du serveur. C'est aussi l'option la moins chère : de 0 à 5 $ par mois.
 
-Options écartées : SQLite ou Turso ; une base NoSQL ; Postgres hébergé moi-même.
+Options écartées : Postgres chez Neon ou Supabase ; une base NoSQL ; une base hébergée moi-même.
+
+Remplace : Postgres, mon premier choix, qui écartait SQLite et Turso.
 
 ## ORM
 
@@ -146,13 +150,13 @@ Services comparés le 1er janvier 2027 :
 
 Choix : River, une bibliothèque Go.
 
-Raison : la génération d'un cours est longue et les notifications sont programmées. River garde ses tâches dans Postgres, sans service de plus.
+Raison : la génération d'un cours est longue et les notifications sont programmées. River garde ses tâches dans la base, sans service de plus. Son support de SQLite est expérimental, et le worker tourne à part de l'API ([ADR 009](decisions/009-taches-river.md)).
 
 Options écartées : Inngest, choisi dans la vidéo du formateur ; Redis.
 
 ## Fichiers
 
-Choix : un stockage compatible S3, pour les documents déposés et les images. Le fournisseur se choisira avec l'hébergement.
+Choix : un stockage compatible S3, pour les documents déposés et les images. Le fournisseur se choisira au lot 3 ([ADR 011](decisions/011-fichiers-s3.md)).
 
 Raison : les fichiers ne vont ni dans la base ni sur le disque du serveur, et le fournisseur reste remplaçable.
 
@@ -160,16 +164,20 @@ Options écartées : le disque du serveur ; la base de données.
 
 ## Hébergement
 
-Choix : à décider avec `/ztp-architect`, qui comparera les offres et leurs prix. Contraintes :
+Choix : tout sur Vercel, dans un seul projet : le front, l'API et le worker ([ADR 010](decisions/010-hebergement-vercel.md)).
 
-- une image Docker ;
-- une région en Europe, de préférence ;
-- un processus qui tourne en continu, pour River ;
+Raison : une seule plateforme à gérer.
+
+- Région en Europe : Dublin.
 - 50 € par mois au maximum pendant la phase de test, IA comprise ([prd.md](prd.md)).
+- Déploiement automatique à la fusion dans `main` ([ADR 013](decisions/013-deploiement-automatique.md)).
 
-Option écartée : Vercel, pensé d'abord pour Next.js.
+Options écartées : Clever Cloud, Scaleway, Render, Fly.io.
+
+Remplace : « à décider », avec Vercel écarté parce que pensé d'abord pour Next.js.
 
 ## Points ouverts
 
-- **Fournisseur d'IA** : à comparer pendant `/ztp-architect`. Il faut la recherche Internet.
+- **Fournisseur d'IA** : choisi au lot 3. Il faut la recherche Internet. Comparaison dans [architecture.md](architecture.md).
+- **Stockage des fichiers** : fournisseur à choisir au lot 3.
 - **Paiement** : fictif pendant la phase de test, le service se choisira plus tard.
